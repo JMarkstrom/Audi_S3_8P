@@ -14,9 +14,16 @@ td{color:var(--dim)}
 td b{color:var(--fg)}
 td code{white-space:nowrap}
 table th:nth-child(2), table td:nth-child(2){width:1%;white-space:nowrap;padding:8px 8px;text-align:center}
+table th:nth-child(5), table td:nth-child(5){width:1%;white-space:nowrap}
 .flag{width:20px;height:14px;border:1px solid var(--line);border-radius:2px;
   vertical-align:-2px;margin-right:5px;display:inline-block;overflow:hidden}
 .tblwrap .flag{margin:0;vertical-align:middle}
+.rating{display:inline-flex;gap:3px;align-items:center;vertical-align:middle}
+.rating .sq{width:12px;height:12px;border-radius:2px;flex:0 0 auto}
+.rating .sq.r{background:#c62828}
+.rating .sq.o{background:#ef6c00}
+.rating .sq.y{background:#f9a825}
+.rating .sq.g{background:#2e7d32}
 button.copy{
   font-family:Consolas,"SF Mono",monospace;font-size:.9em;line-height:inherit;
   background:var(--panel2);border:0;border-radius:2px;padding:1px 5px;
@@ -27,7 +34,7 @@ button.copy.copied{color:var(--fg)}
 @media print{
   th, td{color:#000;border-color:#000}
   tr{break-inside:avoid;page-break-inside:avoid}
-  .flag{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .flag, .rating .sq{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   button.copy{background:transparent !important;border:0;padding:0;color:#000}
 }
 </style>
@@ -54,7 +61,8 @@ button.copy.copied{color:var(--fg)}
 <button type="button" class="pill" id="themeBtn">Dark view</button>
 </div>
 </div>
-<p class="lede">When you replace the factory magnetic ride ("Mag Ride") dampers with conventional dampers or coilovers, the damper control module (VCDS address 14, J250) loses the damper coils it expects to see. Left as is, this gives a damper warning, often an ESP warning and a dead ESP Off button. A lit ESP warning may fail a roadworthiness inspection. You therefore need some form of cancellation.</p>
+<p class="lede">When replacing the factory magnetic ride ("Mag Ride") dampers with conventional dampers or coilovers, the damper control module (VCDS address 14, J250) can no longer detect the expected electrical loads from the damper coils. This typically results in a damper warning and may also trigger an ESP warning and disable the ESP Off button. Since an illuminated ESP warning may cause the vehicle to fail a roadworthiness inspection, some form of cancellation is generally required.</p>
+<p>The table below lists the available cancellation options and assesses them against a few practical criteria, including price, vendor location (and its impact on shipping costs and import duties), and perceived product quality.</p>
 
 <h2>Cancellation options</h2>
 <div class="tblwrap">
@@ -65,42 +73,49 @@ button.copy.copied{color:var(--fg)}
       <th>Origin</th>
       <th>SKU</th>
       <th>Cost</th>
+      <th>Rating</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><b>Cloud9 Customs</b></td>
+      <td><b>Cloud 9 Customs</b></td>
       <td><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="none" aria-label="United Kingdom" role="img"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg></td>
       <td>N/A</td>
       <td>Medium</td>
+      <td><span class="rating" aria-label="Rating: 1 of 4"><span class="sq r"></span></span></td>
     </tr>
     <tr>
       <td><b>The Asian Garage</b></td>
       <td><svg class="flag" viewBox="0 0 19 10" preserveAspectRatio="none" aria-label="United States" role="img"><rect width="19" height="10" fill="#B22234"/><path d="M0,1.54 H19 M0,3.08 H19 M0,4.62 H19 M0,6.15 H19 M0,7.69 H19 M0,9.23 H19" stroke="#fff" stroke-width="0.77"/><rect width="7.6" height="5.38" fill="#3C3B6E"/></svg></td>
       <td><button type="button" class="copy" data-copy="R8 Gen 1 (Type 42)" title="Click to copy">R8 Gen 1 (Type 42)</button></td>
       <td>Low – Medium</td>
+      <td><span class="rating" aria-label="Rating: 3 of 4"><span class="sq r"></span><span class="sq o"></span><span class="sq y"></span></span></td>
     </tr>
     <tr>
       <td><b>Ishikawa Engineering</b></td>
       <td><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none" aria-label="Japan" role="img"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r="0.6" fill="#BC002D"/></svg></td>
       <td><button type="button" class="copy" data-copy="EC-TT8J" title="Click to copy">EC-TT8J</button></td>
       <td>High</td>
+      <td><span class="rating" aria-label="Rating: 4 of 4"><span class="sq r"></span><span class="sq o"></span><span class="sq y"></span><span class="sq g"></span></span></td>
     </tr>
     <tr>
       <td><b>KW</b></td>
       <td><svg class="flag" viewBox="0 0 5 3" preserveAspectRatio="none" aria-label="Germany" role="img"><rect width="5" height="1" fill="#000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg></td>
       <td><button type="button" class="copy" data-copy="68510248" title="Click to copy">68510248</button></td>
       <td>High</td>
+      <td><span class="rating" aria-label="Rating: 4 of 4"><span class="sq r"></span><span class="sq o"></span><span class="sq y"></span><span class="sq g"></span></span></td>
     </tr>
     <tr>
       <td><b>Öhlins</b></td>
       <td><svg class="flag" viewBox="0 0 16 10" preserveAspectRatio="none" aria-label="Sweden" role="img"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg></td>
       <td><button type="button" class="copy" data-copy="35020-22" title="Click to copy">35020-22</button></td>
       <td>High</td>
+      <td><span class="rating" aria-label="Rating: 4 of 4"><span class="sq r"></span><span class="sq o"></span><span class="sq y"></span><span class="sq g"></span></span></td>
     </tr>
   </tbody>
 </table>
 </div>
+<p>I ultimately purchased a kit from <b>Cloud 9 Customs</b> (UK). However, despite the kit performing its intended function, I was disappointed with its finish and would <u>not recommend</u> it to others. Readers should also consider a DIY solution, which may be a particularly attractive alternative to the expensive premium options, as well as to some of the lower-cost alternatives where build quality may be questionable.</p>
 
 </div>
 <script>
